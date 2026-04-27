@@ -1,22 +1,28 @@
-import { IsString, IsDate, IsOptional, IsBoolean } from 'class-validator';
+import { IsString, IsDate, IsOptional, IsBoolean, IsMongoId, IsNotEmpty } from 'class-validator';
 import { Type } from 'class-transformer';
+import { Types } from 'mongoose'
 
 export class CreateTaskDto {
+    @IsNotEmpty()
+    @IsMongoId()
+    readonly ownerId: string;
+
+    @IsNotEmpty()
     @IsString()
     readonly title: string;
 
     @IsOptional()
-    @IsString()
     readonly description?: string;
 
-    @IsOptional()
+    @IsNotEmpty()
     @IsString()
-    readonly status?: string;
+    readonly status: string;
 
-    @IsOptional()
+    @IsNotEmpty()
     @IsString()
-    readonly statusType?: string;
+    readonly statusType: string;
 
+    @IsNotEmpty()
     @IsDate()
     @Type(() => Date)
     readonly dueDate: Date;
